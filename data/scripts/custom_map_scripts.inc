@@ -190,57 +190,10 @@ end
 BOND_RinnuaTown_Text_BondHint:
 .string "The old ones say Pokémon can feel\nwhat you feel. Not like reading\lyour mind -- more like knowing\lyour heart.$"
 
-BOND_Cliff_EventScript_Encounter::
-    lockall
-    faceplayer
-    playmoncry SPECIES_ROCKRUFF, CRY_MODE_ENCOUNTER
-    msgbox BOND_Cliff_Text_EncounterThesis, MSGBOX_DEFAULT
-    waitmessage
-    waitmoncry
-    @ Give the player Rockruff (Level 5, No Item)
-    givemon SPECIES_ROCKRUFF, 5, ITEM_NONE
-    compare VAR_RESULT, 2
-    goto_if_eq BOND_Cliff_EventScript_PartyFull
-    playfanfare MUS_OBTAIN_ITEM
-    msgbox BOND_Cliff_Text_ObtainedRockruff, MSGBOX_DEFAULT
-    waitmessage
-    waitfanfare
-    @ Echo Bond tracking initialized
-    setvar VAR_ECHO_BOND_LEVEL, 60
-    setvar VAR_BOND_CLIFF_STATE, 1
-    @ Hide the wild overworld sprite forever
-    setflag FLAG_HIDE_BOND_CLIFF_ROCKRUFF
-    removeobject 1
-    @ Trigger the follower engine to put Rockruff behind player
-    setflag FLAG_SYS_FOLLOWER_READY
-    @ setfollower 1, 1
-    releaseall
-    end
-
-BOND_Cliff_EventScript_PartyFull::
-    msgbox BOND_Cliff_Text_PartyFull, MSGBOX_DEFAULT
-    waitmessage
-    releaseall
-    end
-
-BOND_Cliff_Text_EncounterThesis:
-    .string "Rockruff steps forward on the windy cliff.\nNo cage. No battle. Pure trust.$"
-
-BOND_Cliff_Text_ObtainedRockruff:
-    .string "Rockruff joined your team!$"
-
-BOND_Cliff_Text_PartyFull:
-    .string "You have no room for Rockruff...$"
 
 .section script_data, "aw", %progbits
 .align 2
-BOND_RinnuaTown_EventScript_CliffGuide::
-lockall
-faceplayer
-msgbox BOND_RinnuaTown_Text_CliffGuideIntro, MSGBOX_YESNO
 compare VAR_RESULT, NO
-goto_if_eq BOND_RinnuaTown_EventScript_CliffGuide_Decline
-msgbox BOND_RinnuaTown_Text_CliffGuideWarp, MSGBOX_DEFAULT
 waitmessage
 waitbuttonpress
 	closemessage
@@ -249,8 +202,6 @@ waitstate
 releaseall
 end
 
-BOND_RinnuaTown_EventScript_CliffGuide_Decline::
-msgbox BOND_RinnuaTown_Text_CliffGuideDecline, MSGBOX_DEFAULT
 waitmessage
 waitbuttonpress
 	closemessage
@@ -259,16 +210,6 @@ end
 
 .section script_data, "aw", %progbits
 .align 2
-BOND_RinnuaTown_Text_CliffGuideIntro::
-.string "I've seen a strange Pokémon near the\n"
-.string "cliffs south of town.\p"
-.string "Want me to take you there?$"
-
-BOND_RinnuaTown_Text_CliffGuideWarp::
-.string "Stay close. Watch your step.$"
-
-BOND_RinnuaTown_Text_CliffGuideDecline::
-.string "Come find me if you change your mind.$"
 
 BOND_Ballyduff_MapScripts::
 	.byte 0
