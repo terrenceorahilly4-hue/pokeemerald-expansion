@@ -642,3 +642,4 @@ gSpecials::
     def_special EchoBond_Get
     def_special EchoBond_Set
     def_special EchoBond_Increment
+    def_special Special_UpdateFollower

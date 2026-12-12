@@ -5779,3 +5779,8 @@ bool8 CheckAddCoins(void)
     else
         return TRUE;
 }
+
+void Special_UpdateFollower(void)
+{
+    UpdateFollowingPokemon();
+}

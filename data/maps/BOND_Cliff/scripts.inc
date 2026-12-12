@@ -2,15 +2,43 @@ BOND_Cliff_MapScripts::
 	.byte 0
 
 BOND_Cliff_EventScript_Rockruff::
-	msgbox BOND_Cliff_Text_Rockruff, MSGBOX_NPC
+	lock
+	faceplayer
+	playmoncry SPECIES_ROCKRUFF, CRY_MODE_ENCOUNTER
+	msgbox BOND_Cliff_Text_EncounterThesis, MSGBOX_DEFAULT
+	waitmoncry
+	givemon SPECIES_ROCKRUFF, 5
+        special Special_UpdateFollower
+	playfanfare MUS_OBTAIN_ITEM
+	msgbox BOND_Cliff_Text_ObtainedRockruff, MSGBOX_DEFAULT
+	waitfanfare
+	setvar VAR_ECHO_BOND_LEVEL, 60
+	setvar VAR_BOND_CLIFF_STATE, 1
+	setflag FLAG_SYS_POKEMON_GET
+	setflag FLAG_SYS_POKEDEX_GET
+	setflag FLAG_HIDE_BOND_CLIFF_ROCKRUFF
+	removeobject 1
+	release
+	end
+
+BOND_Cliff_EventScript_PartyFull::
+	msgbox BOND_Cliff_Text_PartyFull, MSGBOX_DEFAULT
+	release
 	end
 
 BOND_Cliff_EventScript_Sliabhan::
 	msgbox BOND_Cliff_Text_Sliabhan, MSGBOX_NPC
 	end
 
-BOND_Cliff_Text_Rockruff:
-	.string "Rockruff is waiting here.$"
+BOND_Cliff_Text_EncounterThesis:
+	.string "Rockruff steps forward on the windy cliff.\n"
+	.string "No cage. No battle. Pure trust.$"
+
+BOND_Cliff_Text_ObtainedRockruff:
+	.string "Rockruff joined your team!$"
+
+BOND_Cliff_Text_PartyFull:
+	.string "You have no room for Rockruff...$"
 
 BOND_Cliff_Text_Sliabhan:
 	.string "The ancient stone guardian stirs.$"
