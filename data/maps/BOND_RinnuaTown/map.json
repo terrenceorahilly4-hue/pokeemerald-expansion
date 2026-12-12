@@ -1,17 +1,27 @@
 {
   "id": "MAP_BOND_RINNUA_TOWN",
   "name": "BOND_RinnuaTown",
-  "layout": "LAYOUT_LITTLEROOT_TOWN",
+  "layout": "LAYOUT_BOND_RINNUA_TOWN",
   "music": "MUS_LITTLEROOT",
-  "region": "REGION_HOENN",
   "region_map_section": "MAPSEC_LITTLEROOT_TOWN",
   "requires_flash": false,
   "weather": "WEATHER_NONE",
   "map_type": "MAP_TYPE_TOWN",
-  "primary_tileset": "gTileset_General",
-  "secondary_tileset": "gTileset_Dewford",
+  "allow_cycling": true,
+  "allow_escaping": false,
+  "allow_running": true,
+  "show_map_name": true,
+  "battle_scene": "MAP_BATTLE_SCENE_NORMAL",
+  "connections": [
+    {
+      "map": "MAP_BOND_CLIFF",
+      "offset": 0,
+      "direction": "down"
+    }
+  ],
   "object_events": [
     {
+      "local_id": "LOCALID_ROADBLOCK",
       "graphics_id": "OBJ_EVENT_GFX_MAN_1",
       "x": 6,
       "y": 1,
@@ -22,8 +32,7 @@
       "trainer_type": "TRAINER_TYPE_NONE",
       "trainer_sight_or_berry_tree_id": "0",
       "script": "BOND_RinnuaTown_EventScript_RoadBlockedDummy",
-      "flag": "FLAG_TEMP_SKIP_ROADBLOCKED_TEST",
-      "local_id": "LOCALID_ROADBLOCK"
+      "flag": "FLAG_TEMP_SKIP_ROADBLOCKED_TEST"
     },
     {
       "graphics_id": "OBJ_EVENT_GFX_WOMAN_1",
@@ -71,14 +80,14 @@
       "y": 8,
       "elevation": 0,
       "dest_map": "MAP_BOND_NEIGHBOURS_HOUSE_1F",
-      "dest_warp_id": 1
+      "dest_warp_id": "1"
     },
     {
       "x": 5,
       "y": 8,
       "elevation": 0,
       "dest_map": "MAP_BOND_CIARANS_HOUSE_1F",
-      "dest_warp_id": 1
+      "dest_warp_id": "1"
     }
   ],
   "coord_events": [
@@ -88,7 +97,7 @@
       "y": 1,
       "elevation": 3,
       "var": "VAR_RINNUA_TOWN_STATE",
-      "var_value": 0,
+      "var_value": "0",
       "script": "BOND_RinnuaTown_EventScript_RoadBlockedTrigger"
     },
     {
@@ -97,7 +106,7 @@
       "y": 1,
       "elevation": 3,
       "var": "VAR_RINNUA_TOWN_STATE",
-      "var_value": 0,
+      "var_value": "0",
       "script": "BOND_RinnuaTown_EventScript_RoadBlockedTrigger"
     }
   ],
@@ -143,11 +152,8 @@
       "script": "BOND_RinnuaTown_EventScript_LabSign"
     }
   ],
-  "allow_cycling": true,
-  "allow_escaping": false,
-  "allow_running": true,
-  "show_map_name": true,
-  "battle_scene": "MAP_BATTLE_SCENE_NORMAL",
-  "connections": [],
+  "primary_tileset": "gTileset_General",
+  "region": "REGION_HOENN",
+  "secondary_tileset": "gTileset_Petalburg",
   "type": "TOWN"
 }
