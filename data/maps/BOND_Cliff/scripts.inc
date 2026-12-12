@@ -25,6 +25,18 @@ BOND_Cliff_EventScript_Rockruff::
 	removeobject 1
 	release
 	end
+BOND_Cliff_EventScript_BondUp::
+	lock
+	faceplayer
+	msgbox BOND_Cliff_Text_BondUp, MSGBOX_DEFAULT
+	setvar VAR_0x8004, 0
+	setvar VAR_0x8005, 10
+	special EchoBond_Increment
+	special EchoBond_Get
+	buffernumberstring STR_VAR_1, VAR_RESULT
+	msgbox BOND_Cliff_Text_RockruffBond, MSGBOX_DEFAULT
+	release
+	end
 
 BOND_Cliff_EventScript_PartyFull::
 	msgbox BOND_Cliff_Text_PartyFull, MSGBOX_DEFAULT
@@ -50,3 +62,7 @@ BOND_Cliff_Text_Sliabhan:
 
 BOND_Cliff_Text_RockruffBond:
 	.string "Rockruff's Echo Bond is {STR_VAR_1}!$"
+
+BOND_Cliff_Text_BondUp:
+	.string "You spend some time bonding with Rockruff.\n"
+	.string "Its trust in you grows!$"
