@@ -10,6 +10,10 @@ BOND_Cliff_EventScript_Rockruff::
 	givemon SPECIES_ROCKRUFF, 5
         special Special_UpdateFollower
 	special Special_SetLeadBondTo60
+	setvar VAR_0x8004, 0
+	special EchoBond_Get
+	buffernumberstring STR_VAR_1, VAR_RESULT
+	msgbox BOND_Cliff_Text_RockruffBond, MSGBOX_DEFAULT
 	playfanfare MUS_OBTAIN_ITEM
 	msgbox BOND_Cliff_Text_ObtainedRockruff, MSGBOX_DEFAULT
 	waitfanfare
@@ -43,3 +47,6 @@ BOND_Cliff_Text_PartyFull:
 
 BOND_Cliff_Text_Sliabhan:
 	.string "The ancient stone guardian stirs.$"
+
+BOND_Cliff_Text_RockruffBond:
+	.string "Rockruff's Echo Bond is {STR_VAR_1}!$"
