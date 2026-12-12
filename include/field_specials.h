@@ -42,4 +42,5 @@ bool8 CutMoveRuinValleyCheck(void);
 void CutMoveOpenDottedHoleDoor(void);
 
 void Special_UpdateFollower(void);
+void Special_SetLeadBondTo60(void);
 #endif // GUARD_FIELD_SPECIALS_H

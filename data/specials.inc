@@ -639,7 +639,8 @@ gSpecials::
 	def_special UpdateTrainerCardPhotoIcons
 	def_special StickerManGetBragFlags
 	def_special CheckAddCoins
-    def_special EchoBond_Get
-    def_special EchoBond_Set
-    def_special EchoBond_Increment
-    def_special Special_UpdateFollower
+        def_special EchoBond_Get
+        def_special EchoBond_Set
+        def_special EchoBond_Increment
+        def_special Special_UpdateFollower
+	def_special Special_SetLeadBondTo60

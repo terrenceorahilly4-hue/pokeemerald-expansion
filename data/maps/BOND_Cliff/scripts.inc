@@ -9,6 +9,7 @@ BOND_Cliff_EventScript_Rockruff::
 	waitmoncry
 	givemon SPECIES_ROCKRUFF, 5
         special Special_UpdateFollower
+	special Special_SetLeadBondTo60
 	playfanfare MUS_OBTAIN_ITEM
 	msgbox BOND_Cliff_Text_ObtainedRockruff, MSGBOX_DEFAULT
 	waitfanfare

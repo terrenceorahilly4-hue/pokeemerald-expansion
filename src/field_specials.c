@@ -5779,7 +5779,10 @@ bool8 CheckAddCoins(void)
     else
         return TRUE;
 }
-
+void Special_SetLeadBondTo60(void)
+{
+    gSaveBlock1Ptr->bondRanks[0] = 60;
+}
 void Special_UpdateFollower(void)
 {
     UpdateFollowingPokemon();
