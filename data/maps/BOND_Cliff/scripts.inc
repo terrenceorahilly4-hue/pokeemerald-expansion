@@ -18,11 +18,13 @@ BOND_Cliff_EventScript_Rockruff::
 	msgbox BOND_Cliff_Text_ObtainedRockruff, MSGBOX_DEFAULT
 	waitfanfare
 	setvar VAR_ECHO_BOND_LEVEL, 60
-	setvar VAR_BOND_CLIFF_STATE, 1
+	setvar VAR_RINNUA_TOWN_STATE, 1  // <--- CHANGED THIS to 1
+	setflag FLAG_BOND_GOT_ROCKRUFF   // <--- ADDED THIS
 	setflag FLAG_SYS_POKEMON_GET
 	setflag FLAG_SYS_POKEDEX_GET
 	setflag FLAG_HIDE_BOND_CLIFF_ROCKRUFF
 	removeobject 1
+	msgbox BOND_Cliff_Text_GoHome, MSGBOX_DEFAULT // <--- ADDED THIS
 	release
 	end
 BOND_Cliff_EventScript_BondUp::
@@ -66,3 +68,7 @@ BOND_Cliff_Text_RockruffBond:
 BOND_Cliff_Text_BondUp:
 	.string "You spend some time bonding with Rockruff.\n"
 	.string "Its trust in you grows!$"
+
+BOND_Cliff_Text_GoHome:
+	.string "Rockruff looks up at you.\n"
+	.string "You should head home and tell Mam.$"
