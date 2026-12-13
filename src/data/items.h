@@ -7252,7 +7252,7 @@ const struct ItemInfo gItemsInfo[] =
             "camp with Pokémon."),
         .pocket = POCKET_KEY_ITEMS,
         .type = ITEM_USE_FIELD,
-        .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
+        .fieldUseFunc = ItemUseOutOfBattle_CampingGear,
         .flingPower = 0,
         .iconPic = gItemIcon_CampingGear,
         .iconPalette = gItemIconPalette_CampingGear,

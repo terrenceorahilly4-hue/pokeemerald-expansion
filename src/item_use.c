@@ -1648,23 +1648,26 @@ void ItemUseOutOfBattle_TownMap(u8 taskId)
 
 
 // Pokémon: Bond of Éire - Custom Item Out-Of-Battle Field Callbacks
-void ItemUseCB_CampingGear(u8 taskId, void (*fp)(u8))
+static void ItemUseOnFieldCB_CampingGear(u8 taskId)
 {
+    SetDynamicWarp(0, gSaveBlock1Ptr->location.mapGroup, gSaveBlock1Ptr->location.mapNum, -1);
     SetWarpDestination(MAP_GROUP(MAP_BOND_AN_TINE_BHEO), MAP_NUM(MAP_BOND_AN_TINE_BHEO), -1, 7, 7);
-    WarpIntoMap();
-    SetMainCallback2(CB2_LoadMap);
+    DoWarp();
     DestroyTask(taskId);
 }
 
 void ItemUseOutOfBattle_CampingGear(u8 taskId)
 {
-    if (gMapHeader.mapType != MAP_TYPE_INDOOR && gMapHeader.mapType != MAP_TYPE_UNDERGROUND)
+    bool8 atCamp = (gSaveBlock1Ptr->location.mapGroup == MAP_GROUP(MAP_BOND_AN_TINE_BHEO)
+                 && gSaveBlock1Ptr->location.mapNum == MAP_NUM(MAP_BOND_AN_TINE_BHEO));
+
+    if (gMapHeader.mapType != MAP_TYPE_INDOOR && gMapHeader.mapType != MAP_TYPE_UNDERGROUND && !atCamp)
     {
-        gItemUseCB = ItemUseCB_CampingGear;
-        SetUpItemUseCallback(taskId);
+        sItemUseOnFieldCB = ItemUseOnFieldCB_CampingGear;
+        SetUpItemUseOnFieldCallback(taskId);
     }
     else
     {
-        DisplayDadsAdviceCannotUseItemMessage(taskId, 0);
+        DisplayDadsAdviceCannotUseItemMessage(taskId, gTasks[taskId].data[3]);
     }
 }

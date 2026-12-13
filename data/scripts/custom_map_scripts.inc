@@ -144,34 +144,57 @@ BOND_RinnuaTown_Text_RoadBlocked:
 .string "You’re not thinking of going out there\nalone, are you? The wild Pokémon\lon the north road have been restless.\lNo one’s allowed past without a partner.$"
 
 BOND_RinnuaTown_EventScript_RoadBlockedDummy::
-release
-end
+	lock
+	faceplayer
+	goto_if_eq VAR_RINNUA_TOWN_STATE, 1, BOND_RinnuaTown_EventScript_DummyGoHome
+	msgbox BOND_RinnuaTown_Text_RoadblockedNoPartner, MSGBOX_DEFAULT
+	release
+	end
+
+BOND_RinnuaTown_EventScript_DummyGoHome::
+	msgbox BOND_RinnuaTown_Text_RoadblockedGoHome, MSGBOX_DEFAULT
+	release
+	end
 
 BOND_RinnuaTown_EventScript_LabSign::
 msgbox BOND_RinnuaTown_Text_LabSign, MSGBOX_SIGN
 end
 
 BOND_RinnuaTown_Text_LabSign:
-.string "Rinnua Town Research Lab\nClosed for renovations.$"
+	.string "O'Cadhain Field Station\n"
+	.string "-- Shut since three winters ago --\p"
+	.string "A weathered brass plaque reads:\n"
+	.string "'A bond forged in trust\p"
+	.string "needs no cage.'$"
 
 BOND_RinnuaTown_EventScript_WeatherNPC::
-lock
-faceplayer
-msgbox BOND_RinnuaTown_Text_Weather, MSGBOX_DEFAULT
-waitmessage
-release
-end
+	lock
+	faceplayer
+	goto_if_set FLAG_BOND_GOT_ROCKRUFF, BOND_RinnuaTown_EventScript_WeatherAfter
+	msgbox BOND_RinnuaTown_Text_WeatherBefore, MSGBOX_DEFAULT
+	release
+	end
+
+BOND_RinnuaTown_EventScript_WeatherAfter::
+	msgbox BOND_RinnuaTown_Text_WeatherAfter, MSGBOX_DEFAULT
+	release
+	end
 
 BOND_RinnuaTown_Text_Weather:
 .string "That sea breeze never gets old.\nYou can taste the salt on your\plips long after you leave this town.$"
 
 BOND_RinnuaTown_EventScript_BondHintNPC::
-lock
-faceplayer
-msgbox BOND_RinnuaTown_Text_BondHint, MSGBOX_DEFAULT
-waitmessage
-release
-end
+	lock
+	faceplayer
+	goto_if_set FLAG_BOND_GOT_ROCKRUFF, BOND_RinnuaTown_EventScript_BondHintAfter
+	msgbox BOND_RinnuaTown_Text_BondHintBefore, MSGBOX_DEFAULT
+	release
+	end
+
+BOND_RinnuaTown_EventScript_BondHintAfter::
+	msgbox BOND_RinnuaTown_Text_BondHintAfter, MSGBOX_DEFAULT
+	release
+	end
 
 BOND_RinnuaTown_Text_BondHint:
 .string "The old ones say Pokémon can feel\nwhat you feel. Not like reading\lyour mind -- more like knowing\lyour heart.$"
@@ -216,6 +239,7 @@ BOND_RinnuaTown_EventScript_RoadBlockedTrigger::
         lockall
         goto_if_eq VAR_RINNUA_TOWN_STATE, 1, BOND_RinnuaTown_EventScript_TriggerGoHome
         msgbox BOND_RinnuaTown_Text_RoadblockedNoPartner, MSGBOX_DEFAULT
+        closemessage
         applymovement OBJ_EVENT_ID_PLAYER, Common_Movement_WalkDown
         waitmovement 0
         releaseall
@@ -223,17 +247,50 @@ BOND_RinnuaTown_EventScript_RoadBlockedTrigger::
 
 BOND_RinnuaTown_EventScript_TriggerGoHome::
         msgbox BOND_RinnuaTown_Text_RoadblockedGoHome, MSGBOX_DEFAULT
+        closemessage
         applymovement OBJ_EVENT_ID_PLAYER, Common_Movement_WalkDown
         waitmovement 0
         releaseall
         end
 
 BOND_RinnuaTown_Text_RoadblockedNoPartner:
-        .string "Whoa there! The north trail is\n"
-        .string "dangerous. You can't go up there\l"
-        .string "without a partner Pokémon.$"
+	.string "Hold on there, Ciarán!\n"
+	.string "The wild Pokémon up past the gate\p"
+	.string "have been spooked all week.\n"
+	.string "I can't let you up the north road\p"
+	.string "without a partner Pokémon.\n"
+	.string "Check down by the sea cliffs first.$"
 
 BOND_RinnuaTown_Text_RoadblockedGoHome:
-        .string "You've got a partner now, but you\n"
-        .string "look like you've seen a ghost.\p"
-        .string "Go home and tell your Mam first.$"
+	.string "Well, look at you--a Rockruff!\n"
+	.string "And it chose you on its own?\p"
+	.string "Before you head north, go check in\n"
+	.string "with your Mam. She's been holding\p"
+	.string "onto something of your Da's\n"
+	.string "for a long time now.$"
+
+BOND_RinnuaTown_Text_WeatherBefore:
+	.string "Nothing beats this Atlantic air.\n"
+	.string "Though the fog off the cliffs has\p"
+	.string "felt heavier since your Da left\n"
+	.string "three winters back.$"
+
+BOND_RinnuaTown_Text_WeatherAfter:
+	.string "A Rockruff walking right at your\n"
+	.string "heels! You've got your Da's way\p"
+	.string "with Pokémon, Ciarán.\n"
+	.string "He'd be proud to see that.$"
+
+BOND_RinnuaTown_Text_BondHintBefore:
+	.string "A Poké Ball isn't meant to be a\n"
+	.string "trap, lad.\p"
+	.string "When you spar fairly and earn a\n"
+	.string "Pokémon's trust, it answers the\p"
+	.string "ball by choice.$"
+
+BOND_RinnuaTown_Text_BondHintAfter:
+	.string "Wait--did you see those folks in\n"
+	.string "dark coats asking round town?\p"
+	.string "They wanted to know where Rowan's\n"
+	.string "notes were kept, then headed north.\p"
+	.string "Keep your wits about you out there.$"

@@ -21,7 +21,6 @@ BOND_Cliff_EventScript_Rockruff::
 	setvar VAR_RINNUA_TOWN_STATE, 1  // <--- CHANGED THIS to 1
 	setflag FLAG_BOND_GOT_ROCKRUFF   // <--- ADDED THIS
 	setflag FLAG_SYS_POKEMON_GET
-	setflag FLAG_SYS_POKEDEX_GET
 	setflag FLAG_HIDE_BOND_CLIFF_ROCKRUFF
 	removeobject 1
 	msgbox BOND_Cliff_Text_GoHome, MSGBOX_DEFAULT // <--- ADDED THIS
@@ -50,8 +49,14 @@ BOND_Cliff_EventScript_Sliabhan::
 	end
 
 BOND_Cliff_Text_EncounterThesis:
-	.string "Rockruff steps forward on the windy cliff.\n"
-	.string "No cage. No battle. Pure trust.$"
+	.string "The wild Rockruff watches you\n"
+	.string "from the edge of the sea cliff.\p"
+	.string "It doesn't bare its teeth or run.\n"
+	.string "It just studies you in the wind.\p"
+	.string "You don't reach for a Poké Ball.\n"
+	.string "You crouch and hold out a hand.\p"
+	.string "After a quiet heartbeat, Rockruff\n"
+	.string "steps up and nudges your palm.$"
 
 BOND_Cliff_Text_ObtainedRockruff:
 	.string "Rockruff joined your team!$"
