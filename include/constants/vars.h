@@ -274,7 +274,7 @@
 #define VAR_UNUSED_0x40FC                                0x40FC // Unused Var
 #define VAR_UNUSED_0x40FD                                0x40FD // Unused Var
 #define VAR_UNUSED_0x40FE                                0x40FE // Unused Var
-#define VAR_UNUSED_0x40FF                                0x40FF // Unused Var
+// #define VAR_UNUSED_0x40FF                                0x40FF // Used by VAR_RINNUA_TOWN_STATE
 
 #define VARS_END                                         0x40FF
 #define VARS_COUNT                                       (VARS_END - VARS_START + 1)
@@ -345,7 +345,7 @@
 #define VAR_BOND_CLIFF_STATE  0x40F0
 #define VAR_ECHO_BOND_LEVEL   0x40F1
 #endif // GUARD_CONSTANTS_VARS_H
-#define VAR_RINNUA_TOWN_STATE  0x40
+#define VAR_RINNUA_TOWN_STATE  0x40FF
 
 // Pokémon: Bond of Éire - Custom System Trackers
 #define VAR_BOND_TRUST_MATRIX               0x4021

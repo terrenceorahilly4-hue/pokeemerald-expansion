@@ -41,10 +41,10 @@
 */
 
 // Scene 1 main tasks
-static void Task_Scene1_FadeIn(u8);
-static void Task_Scene1_WaterDrops(u8);
-static void Task_Scene1_PanUp(u8);
-static void Task_Scene1_End(u8);
+__attribute__((unused)) static void Task_Scene1_FadeIn(u8);
+__attribute__((unused)) static void Task_Scene1_WaterDrops(u8);
+__attribute__((unused)) static void Task_Scene1_PanUp(u8);
+__attribute__((unused)) static void Task_Scene1_End(u8);
 
 // Scene 1 supplemental functions
 static void IntroResetGpuRegs(void);
@@ -65,10 +65,10 @@ static void SpriteCB_GameFreakLogo(struct Sprite *sprite);
 static void SpriteCB_FlygonSilhouette(struct Sprite *sprite);
 
 // Scene 2 main tasks
-static void Task_Scene2_Load(u8);
-static void Task_Scene2_CreateSprites(u8);
-static void Task_Scene2_BikeRide(u8);
-static void Task_Scene2_End(u8);
+__attribute__((unused)) static void Task_Scene2_Load(u8);
+__attribute__((unused)) static void Task_Scene2_CreateSprites(u8);
+__attribute__((unused)) static void Task_Scene2_BikeRide(u8);
+__attribute__((unused)) static void Task_Scene2_End(u8);
 
 // Scene 2 supplemental functions
 static void SpriteCB_Torchic(struct Sprite *sprite);
@@ -78,25 +78,25 @@ static void SpriteCB_Flygon(struct Sprite *);
 static void SpriteCB_PlayerOnBicycle(struct Sprite *);
 
 // Scene 3 main tasks
-static void Task_Scene3_Load(u8);
-static void Task_Scene3_SpinPokeball(u8);
-static void Task_Scene3_WaitGroudon(u8);
-static void Task_Scene3_LoadGroudon(u8);
-static void Task_Scene3_InitGroudonBg(u8);
-static void Task_Scene3_NarrowWindow(u8);
-static void Task_Scene3_EndNarrowWindow(u8);
-static void Task_Scene3_StartGroudon(u8);
-static void Task_Scene3_Groudon(u8);
-static void Task_Scene3_LoadKyogre(u8);
-static void Task_Scene3_Kyogre(u8);
-static void Task_Scene3_LoadClouds1(u8);
-static void Task_Scene3_LoadClouds2(u8);
-static void Task_Scene3_InitClouds(u8);
-static void Task_Scene3_Clouds(u8);
-static void Task_Scene3_LoadLightning(u8);
-static void Task_Scene3_Lightning(u8);
-static void Task_Scene3_LoadRayquazaAttack(u8);
-static void Task_Scene3_Rayquaza(u8);
+__attribute__((unused)) static void Task_Scene3_Load(u8);
+__attribute__((unused)) static void Task_Scene3_SpinPokeball(u8);
+__attribute__((unused)) static void Task_Scene3_WaitGroudon(u8);
+__attribute__((unused)) static void Task_Scene3_LoadGroudon(u8);
+__attribute__((unused)) static void Task_Scene3_InitGroudonBg(u8);
+__attribute__((unused)) static void Task_Scene3_NarrowWindow(u8);
+__attribute__((unused)) static void Task_Scene3_EndNarrowWindow(u8);
+__attribute__((unused)) static void Task_Scene3_StartGroudon(u8);
+__attribute__((unused)) static void Task_Scene3_Groudon(u8);
+__attribute__((unused)) static void Task_Scene3_LoadKyogre(u8);
+__attribute__((unused)) static void Task_Scene3_Kyogre(u8);
+__attribute__((unused)) static void Task_Scene3_LoadClouds1(u8);
+__attribute__((unused)) static void Task_Scene3_LoadClouds2(u8);
+__attribute__((unused)) static void Task_Scene3_InitClouds(u8);
+__attribute__((unused)) static void Task_Scene3_Clouds(u8);
+__attribute__((unused)) static void Task_Scene3_LoadLightning(u8);
+__attribute__((unused)) static void Task_Scene3_Lightning(u8);
+__attribute__((unused)) static void Task_Scene3_LoadRayquazaAttack(u8);
+__attribute__((unused)) static void Task_Scene3_Rayquaza(u8);
 static void Task_EndIntroMovie(u8);
 
 // Scene 3 supplemental functions
@@ -1138,17 +1138,22 @@ static u8 SetUpCopyrightScreen(void)
 
 void CB2_InitCopyrightScreenAfterBootup(void)
 {
-    if (!SetUpCopyrightScreen())
-    {
-        SetSaveBlocksPointers(GetSaveBlocksPointersBaseOffset());
-        ResetMenuAndMonGlobals();
-        Save_ResetSaveCounters();
-        LoadGameSave(SAVE_NORMAL);
-        if (gSaveFileStatus == SAVE_STATUS_EMPTY || gSaveFileStatus == SAVE_STATUS_CORRUPT)
-            Sav2_ClearSetDefault();
-        SetPokemonCryStereo(gSaveBlock2Ptr->optionsSound);
-        InitHeap(gHeap, HEAP_SIZE);
-    }
+    SetSaveBlocksPointers(GetSaveBlocksPointersBaseOffset());
+    ResetMenuAndMonGlobals();
+    Save_ResetSaveCounters();
+    LoadGameSave(SAVE_NORMAL);
+    if (gSaveFileStatus == SAVE_STATUS_EMPTY || gSaveFileStatus == SAVE_STATUS_CORRUPT)
+        Sav2_ClearSetDefault();
+    SetPokemonCryStereo(gSaveBlock2Ptr->optionsSound);
+    InitHeap(gHeap, HEAP_SIZE);
+    ResetTasks();
+    ResetSpriteData();
+    FreeAllSpritePalettes();
+    ResetPaletteFade();
+    ScanlineEffect_Stop();
+    EnableInterrupts(INTR_FLAG_VBLANK);
+    CreateTask(Task_Scene1_Load, 0);
+    SetMainCallback2(MainCB2_Intro);
 }
 
 void CB2_InitCopyrightScreenAfterTitleScreen(void)
@@ -1158,55 +1163,44 @@ void CB2_InitCopyrightScreenAfterTitleScreen(void)
 
 #define sBigDropSpriteId data[0]
 
+static void Task_TRexLogo_Wait(u8 taskId);
+static void Task_TRexLogo_End(u8 taskId);
+
 void Task_Scene1_Load(u8 taskId)
 {
     SetVBlankCallback(NULL);
-    sIntroCharacterGender = MOD(Random(), GENDER_COUNT);
     IntroResetGpuRegs();
-    SetGpuReg(REG_OFFSET_BG3VOFS, 0);
-    SetGpuReg(REG_OFFSET_BG2VOFS, 80);
-    SetGpuReg(REG_OFFSET_BG1VOFS, 24);
-    SetGpuReg(REG_OFFSET_BG0VOFS, 40);
-    DecompressDataWithHeaderVram(sIntro1Bg_Gfx, (void *)VRAM);
-    DecompressDataWithHeaderVram(sIntro1Bg0_Tilemap, (void *)(BG_CHAR_ADDR(2)));
-    DmaClear16(3, BG_SCREEN_ADDR(17), BG_SCREEN_SIZE);
-    DecompressDataWithHeaderVram(sIntro1Bg1_Tilemap, (void *)(BG_SCREEN_ADDR(18)));
-    DmaClear16(3, BG_SCREEN_ADDR(19), BG_SCREEN_SIZE);
-    DecompressDataWithHeaderVram(sIntro1Bg2_Tilemap, (void *)(BG_SCREEN_ADDR(20)));
-    DmaClear16(3, BG_SCREEN_ADDR(21), BG_SCREEN_SIZE);
-    DecompressDataWithHeaderVram(sIntro1Bg3_Tilemap, (void *)(BG_SCREEN_ADDR(22)));
-    DmaClear16(3, BG_SCREEN_ADDR(23), BG_SCREEN_SIZE);
-    LoadPalette(sIntro1Bg_Pal, BG_PLTT_ID(0), sizeof(sIntro1Bg_Pal));
-    SetGpuReg(REG_OFFSET_BG3CNT, BGCNT_PRIORITY(3) | BGCNT_CHARBASE(0) | BGCNT_SCREENBASE(22) | BGCNT_16COLOR | BGCNT_TXT256x512);
-    SetGpuReg(REG_OFFSET_BG2CNT, BGCNT_PRIORITY(2) | BGCNT_CHARBASE(0) | BGCNT_SCREENBASE(20) | BGCNT_16COLOR | BGCNT_TXT256x512);
-    SetGpuReg(REG_OFFSET_BG1CNT, BGCNT_PRIORITY(1) | BGCNT_CHARBASE(0) | BGCNT_SCREENBASE(18) | BGCNT_16COLOR | BGCNT_TXT256x512);
-    SetGpuReg(REG_OFFSET_BG0CNT, BGCNT_PRIORITY(0) | BGCNT_CHARBASE(0) | BGCNT_SCREENBASE(16) | BGCNT_16COLOR | BGCNT_TXT256x512);
-    LoadCompressedSpriteSheet(sSpriteSheet_WaterDropsAndLogo);
-    LoadCompressedSpriteSheet(sSpriteSheet_FlygonSilhouette);
-    LoadSpritePalettes(sSpritePalettes_Intro1);
-    LoadCompressedSpriteSheet(sSpriteSheet_Sparkle);
-    LoadSpritePalettes(sSpritePalette_Sparkle);
-    CpuCopy16(&gPlttBufferUnfaded[OBJ_PLTT_ID(0)], &gPlttBufferUnfaded[OBJ_PLTT_ID(15) + 0], PLTT_SIZEOF(16 - 0));
-    CpuCopy16(&gPlttBufferUnfaded[OBJ_PLTT_ID(0)], &gPlttBufferUnfaded[OBJ_PLTT_ID(14) + 1], PLTT_SIZEOF(16 - 1) + 1); // Copying an extra half color?
-    CpuCopy16(&gPlttBufferUnfaded[OBJ_PLTT_ID(0)], &gPlttBufferUnfaded[OBJ_PLTT_ID(13) + 2], PLTT_SIZEOF(16 - 2));
-    CpuCopy16(&gPlttBufferUnfaded[OBJ_PLTT_ID(0)], &gPlttBufferUnfaded[OBJ_PLTT_ID(12) + 3], PLTT_SIZEOF(16 - 3));
-    CpuCopy16(&gPlttBufferUnfaded[OBJ_PLTT_ID(0)], &gPlttBufferUnfaded[OBJ_PLTT_ID(11) + 4], PLTT_SIZEOF(16 - 4));
-    CpuCopy16(&gPlttBufferUnfaded[OBJ_PLTT_ID(0)], &gPlttBufferUnfaded[OBJ_PLTT_ID(10) + 5], PLTT_SIZEOF(16 - 5));
-    CpuCopy16(&gPlttBufferUnfaded[OBJ_PLTT_ID(0)], &gPlttBufferUnfaded[OBJ_PLTT_ID( 9) + 6], PLTT_SIZEOF(16 - 6));
     CreateGameFreakLogoSprites(DISPLAY_WIDTH / 2, DISPLAY_HEIGHT / 2, 0);
-    gTasks[taskId].sBigDropSpriteId = CreateWaterDrop(236, -14, 0x200, 1, 0x78, FALSE);
     gTasks[taskId].func = Task_Scene1_FadeIn;
 }
 
-static void Task_Scene1_FadeIn(u8 taskId)
+__attribute__((unused)) static void Task_Scene1_FadeIn(u8 taskId)
 {
     BeginNormalPaletteFade(PALETTES_ALL, 0, 16, 0, RGB_BLACK);
     SetVBlankCallback(VBlankCB_Intro);
-    SetGpuReg(REG_OFFSET_DISPCNT, DISPCNT_MODE_0 | DISPCNT_OBJ_1D_MAP | DISPCNT_BG_ALL_ON | DISPCNT_OBJ_ON);
-    gTasks[taskId].func = Task_Scene1_WaterDrops;
+    SetGpuReg(REG_OFFSET_DISPCNT, DISPCNT_MODE_0 | DISPCNT_OBJ_1D_MAP | 0 | DISPCNT_OBJ_ON);
+    gTasks[taskId].func = Task_TRexLogo_Wait;
     gIntroFrameCounter = 0;
     m4aSongNumStart(MUS_INTRO);
     ResetSerial();
+}
+
+static void Task_TRexLogo_Wait(u8 taskId)
+{
+    if (++gTasks[taskId].data[0] > 180) // Wait 3 seconds
+    {
+        BeginNormalPaletteFade(PALETTES_ALL, 0, 0, 16, RGB_BLACK);
+        gTasks[taskId].func = Task_TRexLogo_End;
+    }
+}
+
+static void Task_TRexLogo_End(u8 taskId)
+{
+    if (!gPaletteFade.active)
+    {
+        SetMainCallback2(CB2_InitTitleScreen);
+        DestroyTask(taskId);
+    }
 }
 
 // Task data for Task_Scene1_PanUp
@@ -1217,7 +1211,7 @@ static void Task_Scene1_FadeIn(u8 taskId)
 #define tBg3PosHi data[5]
 #define tBg3PosLo data[6]
 
-static void Task_Scene1_WaterDrops(u8 taskId)
+__attribute__((unused)) static void Task_Scene1_WaterDrops(u8 taskId)
 {
     if (gIntroFrameCounter == TIMER_BIG_DROP_START)
         gSprites[gTasks[taskId].sBigDropSpriteId].sState = 1;
@@ -1295,7 +1289,7 @@ static void SpriteCB_Sparkle(struct Sprite *sprite)
 }
 #undef sTimer
 
-static void Task_Scene1_PanUp(u8 taskId)
+__attribute__((unused)) static void Task_Scene1_PanUp(u8 taskId)
 {
     if (gIntroFrameCounter < TIMER_END_PAN_UP)
     {
@@ -1340,13 +1334,13 @@ static void Task_Scene1_PanUp(u8 taskId)
     }
 }
 
-static void Task_Scene1_End(u8 taskId)
+__attribute__((unused)) static void Task_Scene1_End(u8 taskId)
 {
     if (gIntroFrameCounter > TIMER_START_SCENE_2)
         gTasks[taskId].func = Task_Scene2_Load;
 }
 
-static void Task_Scene2_Load(u8 taskId)
+__attribute__((unused)) static void Task_Scene2_Load(u8 taskId)
 {
     IntroResetGpuRegs();
     SetVBlankCallback(NULL);
@@ -1364,7 +1358,7 @@ static void Task_Scene2_Load(u8 taskId)
 #define tFlygonSpriteId data[2]
 #define tFlygonTimer    data[3]
 
-static void Task_Scene2_CreateSprites(u8 taskId)
+__attribute__((unused)) static void Task_Scene2_CreateSprites(u8 taskId)
 {
     u8 spriteId;
 
@@ -1409,7 +1403,7 @@ static void Task_Scene2_CreateSprites(u8 taskId)
     gTasks[taskId].func = Task_Scene2_BikeRide;
 }
 
-static void Task_Scene2_BikeRide(u8 taskId)
+__attribute__((unused)) static void Task_Scene2_BikeRide(u8 taskId)
 {
     u16 offset;
 
@@ -1452,7 +1446,7 @@ static void Task_Scene2_BikeRide(u8 taskId)
     CycleSceneryPalette(0);
 }
 
-static void Task_Scene2_End(u8 taskId)
+__attribute__((unused)) static void Task_Scene2_End(u8 taskId)
 {
     if (gIntroFrameCounter > TIMER_START_SCENE_3)
         gTasks[taskId].func = Task_Scene3_Load;
@@ -1710,7 +1704,7 @@ static void SpriteCB_Manectric(struct Sprite *sprite)
 #define tZoomDiv      data[1]
 #define tZoomDivSpeed data[2]
 
-static void Task_Scene3_Load(u8 taskId)
+__attribute__((unused)) static void Task_Scene3_Load(u8 taskId)
 {
     IntroResetGpuRegs();
     DecompressDataWithHeaderVram(sIntroPokeball_Gfx, (void *)VRAM);
@@ -1730,7 +1724,7 @@ static void Task_Scene3_Load(u8 taskId)
     gIntroFrameCounter = 0;
     m4aSongNumStart(MUS_INTRO_BATTLE);
 }
-static void Task_Scene3_SpinPokeball(u8 taskId)
+__attribute__((unused)) static void Task_Scene3_SpinPokeball(u8 taskId)
 {
     gTasks[taskId].tAlpha += 0x400;
 
@@ -1754,13 +1748,13 @@ static void Task_Scene3_SpinPokeball(u8 taskId)
 #undef tZoomDiv
 #undef tZoomDivSpeed
 
-static void Task_Scene3_WaitGroudon(u8 taskId)
+__attribute__((unused)) static void Task_Scene3_WaitGroudon(u8 taskId)
 {
     if (gIntroFrameCounter > TIMER_START_LEGENDARIES)
         gTasks[taskId].func = Task_Scene3_LoadGroudon;
 }
 
-static void Task_Scene3_LoadGroudon(u8 taskId)
+__attribute__((unused)) static void Task_Scene3_LoadGroudon(u8 taskId)
 {
     if (!gPaletteFade.active)
     {
@@ -1784,7 +1778,7 @@ static void Task_Scene3_LoadGroudon(u8 taskId)
 #define tScreenY data[2]
 #define tZoom    data[3]
 
-static void Task_Scene3_InitGroudonBg(u8 taskId)
+__attribute__((unused)) static void Task_Scene3_InitGroudonBg(u8 taskId)
 {
     SetGpuReg(REG_OFFSET_WIN0H, DISPLAY_WIDTH);
     SetGpuReg(REG_OFFSET_WIN0V, DISPLAY_HEIGHT);
@@ -1819,7 +1813,7 @@ static void Task_Scene3_InitGroudonBg(u8 taskId)
 // Before the Groudon scene starts, the black top/bottom edges of the screen
 // come inward for a more 'cinematic' look
 #define NARROW_HEIGHT 32
-static void Task_Scene3_NarrowWindow(u8 taskId)
+__attribute__((unused)) static void Task_Scene3_NarrowWindow(u8 taskId)
 {
     if (gTasks[taskId].tWinPos != NARROW_HEIGHT)
     {
@@ -1837,12 +1831,12 @@ static void Task_Scene3_NarrowWindow(u8 taskId)
 #undef tScreenY
 #undef tZoom
 
-static void Task_Scene3_EndNarrowWindow(u8 taskId)
+__attribute__((unused)) static void Task_Scene3_EndNarrowWindow(u8 taskId)
 {
     gTasks[taskId].func = Task_Scene3_StartGroudon;
 }
 
-static void Task_Scene3_StartGroudon(u8 taskId)
+__attribute__((unused)) static void Task_Scene3_StartGroudon(u8 taskId)
 {
     gTasks[taskId].tState = 0;
     gTasks[taskId].func = Task_Scene3_Groudon;
@@ -1861,7 +1855,7 @@ static void Task_Scene3_StartGroudon(u8 taskId)
 // Treats gIntro3Bg_Pal as u8* and iterates by 1
 #define INTRO3_RAW_PTR(palId)(((void *) &gIntro3Bg_Pal) + palId)
 
-static void Task_Scene3_Groudon(u8 taskId)
+__attribute__((unused)) static void Task_Scene3_Groudon(u8 taskId)
 {
     s16 *data = gTasks[taskId].data;
 
@@ -2044,7 +2038,7 @@ static void SpriteCB_GroudonRocks(struct Sprite *sprite)
 #define tTrigIdx data[6] // Re-used
 #define tPalIdx  data[7]
 
-static void Task_Scene3_LoadKyogre(u8 taskId)
+__attribute__((unused)) static void Task_Scene3_LoadKyogre(u8 taskId)
 {
     ResetSpriteData();
     DecompressDataWithHeaderVram(gIntroKyogre_Gfx, (void *)VRAM);
@@ -2063,7 +2057,7 @@ static void Task_Scene3_LoadKyogre(u8 taskId)
     ScanlineEffect_InitWave(0, DISPLAY_HEIGHT, 4, 4, 1, SCANLINE_EFFECT_REG_BG1VOFS, FALSE);
 }
 
-static void Task_Scene3_Kyogre(u8 taskId)
+__attribute__((unused)) static void Task_Scene3_Kyogre(u8 taskId)
 {
     s16 *data = gTasks[taskId].data;
 
@@ -2320,7 +2314,7 @@ static void SpriteCB_KyogreBubbles(struct Sprite *sprite)
 #undef sDelay
 #undef sUnk
 
-static void Task_Scene3_LoadClouds1(u8 taskId)
+__attribute__((unused)) static void Task_Scene3_LoadClouds1(u8 taskId)
 {
     SetGpuReg(REG_OFFSET_BLDCNT, BLDCNT_TGT1_BG0
                                | BLDCNT_TGT1_BG1
@@ -2362,7 +2356,7 @@ static void Task_Scene3_LoadClouds1(u8 taskId)
     gTasks[taskId].func = Task_Scene3_LoadClouds2;
 }
 
-static void Task_Scene3_LoadClouds2(u8 taskId)
+__attribute__((unused)) static void Task_Scene3_LoadClouds2(u8 taskId)
 {
     DecompressDataWithHeaderVram(gIntroCloudsLeft_Tilemap, (void *)(BG_CHAR_ADDR(3)));
     DecompressDataWithHeaderVram(gIntroCloudsRight_Tilemap, (void *)(BG_SCREEN_ADDR(26)));
@@ -2371,7 +2365,7 @@ static void Task_Scene3_LoadClouds2(u8 taskId)
 
 #define tCloudPos data[6]
 
-static void Task_Scene3_InitClouds(u8 taskId)
+__attribute__((unused)) static void Task_Scene3_InitClouds(u8 taskId)
 {
     SetGpuReg(REG_OFFSET_BLDCNT, 0);
     SetGpuReg(REG_OFFSET_BLDALPHA, 0);
@@ -2382,7 +2376,7 @@ static void Task_Scene3_InitClouds(u8 taskId)
 }
 
 // Clouds coming in from the sides before Rayquaza appears
-static void Task_Scene3_Clouds(u8 taskId)
+__attribute__((unused)) static void Task_Scene3_Clouds(u8 taskId)
 {
     s16 *data = gTasks[taskId].data;
 
@@ -2421,7 +2415,7 @@ static void Task_Scene3_Clouds(u8 taskId)
 #define tDelay data[6]
 #define tTimer data[7]
 
-static void Task_Scene3_LoadLightning(u8 taskId)
+__attribute__((unused)) static void Task_Scene3_LoadLightning(u8 taskId)
 {
     DecompressDataWithHeaderVram(gIntroRayquaza_Tilemap, (void *)(BG_SCREEN_ADDR(28)));
     DecompressDataWithHeaderVram(gIntroRayquazaClouds_Tilemap, (void *)(BG_CHAR_ADDR(3)));
@@ -2441,7 +2435,7 @@ static void Task_Scene3_LoadLightning(u8 taskId)
     LoadSpritePalettes(sSpritePalette_Lightning);
 }
 
-static void Task_Scene3_Lightning(u8 taskId)
+__attribute__((unused)) static void Task_Scene3_Lightning(u8 taskId)
 {
     s16 *data = gTasks[taskId].data;
     u8 spriteId;
@@ -2520,7 +2514,7 @@ static void SpriteCB_Lightning(struct Sprite *sprite)
 
 #define tRayquazaTaskId data[4]
 
-static void Task_Scene3_LoadRayquazaAttack(u8 taskId)
+__attribute__((unused)) static void Task_Scene3_LoadRayquazaAttack(u8 taskId)
 {
     u8 attackTaskId;
 
@@ -2543,7 +2537,7 @@ static void Task_Scene3_LoadRayquazaAttack(u8 taskId)
     gTasks[attackTaskId].tRayquazaTaskId = taskId;
 }
 
-static void Task_Scene3_Rayquaza(u8 taskId)
+__attribute__((unused)) static void Task_Scene3_Rayquaza(u8 taskId)
 {
     s16 *data = gTasks[taskId].data;
 
@@ -3291,30 +3285,78 @@ static void SpriteCB_GameFreakLogo(struct Sprite *sprite)
     }
 }
 
+static const u32 sTRexLogo_Gfx[] = INCGFX_U32("graphics/intro/scene_1/t_rex_logo.png", ".4bpp.lz");
+static const u16 sTRexLogo_Pal[] = INCGFX_U16("graphics/intro/scene_1/t_rex_logo.png", ".gbapal");
+
+#define GFX_TAG_TREX_LOGO 0x2000
+
+static const struct CompressedSpriteSheet sSpriteSheet_TRexLogo = {
+    .data = sTRexLogo_Gfx,
+    .size = 0x2000, 
+    .tag = GFX_TAG_TREX_LOGO,
+};
+
+static const struct SpritePalette sSpritePalette_TRexLogo = {
+    .data = sTRexLogo_Pal,
+    .tag = GFX_TAG_TREX_LOGO,
+};
+
+static const struct OamData sOamData_TRexLogo = {
+    .y = 0,
+    .affineMode = ST_OAM_AFFINE_OFF,
+    .objMode = ST_OAM_OBJ_NORMAL,
+    .mosaic = FALSE,
+    .bpp = ST_OAM_4BPP,
+    .shape = SPRITE_SHAPE(64x64),
+    .x = 0,
+    .matrixNum = 0,
+    .size = SPRITE_SIZE(64x64),
+    .tileNum = 0,
+    .priority = 0,
+    .paletteNum = 0,
+    .affineParam = 0,
+};
+
+static const union AnimCmd sAnim_TRexLogo_0[] = { ANIMCMD_FRAME(0, 1), ANIMCMD_END };
+static const union AnimCmd sAnim_TRexLogo_1[] = { ANIMCMD_FRAME(64, 1), ANIMCMD_END };
+static const union AnimCmd sAnim_TRexLogo_2[] = { ANIMCMD_FRAME(128, 1), ANIMCMD_END };
+static const union AnimCmd sAnim_TRexLogo_3[] = { ANIMCMD_FRAME(192, 1), ANIMCMD_END };
+
+static const union AnimCmd *const sAnims_TRexLogo[] = {
+    sAnim_TRexLogo_0, sAnim_TRexLogo_1, sAnim_TRexLogo_2, sAnim_TRexLogo_3,
+};
+
+static const struct SpriteTemplate sSpriteTemplate_TRexLogo = {
+    .tileTag = GFX_TAG_TREX_LOGO,
+    .paletteTag = GFX_TAG_TREX_LOGO,
+    .oam = &sOamData_TRexLogo,
+    .anims = sAnims_TRexLogo,
+    .images = NULL,
+    .affineAnims = gDummySpriteAffineAnimTable,
+    .callback = SpriteCallbackDummy,
+};
+
 static u8 CreateGameFreakLogoSprites(s16 x, s16 y, s16 unused)
 {
-    u16 i;
     u8 spriteId;
+    LoadCompressedSpriteSheet(&sSpriteSheet_TRexLogo);
+    LoadSpritePalette(&sSpritePalette_TRexLogo);
 
-    // Create "Game Freak" letters
-    for (i = 0; i < NUM_GF_LETTERS; i++)
-    {
-        spriteId = CreateSprite(&sSpriteTemplate_GameFreakLetter, sGameFreakLetterData[i][1] + x, y - 4, 0);
-        gSprites[spriteId].sState = 0;
-        gSprites[spriteId].sTimer = sGameFreakLetterStartDelays[i];
-        gSprites[spriteId].sLetterId = i;
-        gSprites[spriteId].invisible = TRUE;
-        gSprites[spriteId].oam.matrixNum = i + 12;
-        StartSpriteAnim(&gSprites[spriteId], sGameFreakLetterData[i][0]);
-        StartSpriteAffineAnim(&gSprites[spriteId], 0);
-    }
+    spriteId = CreateSprite(&sSpriteTemplate_TRexLogo, x - 32, y - 32, 0);
+    gSprites[spriteId].invisible = FALSE;
+    StartSpriteAnim(&gSprites[spriteId], 0);
 
-    // Create Game Freak logo
-    spriteId = CreateSprite(&sSpriteTemplate_GameFreakLogo, 120, y - 6, 0);
-    gSprites[spriteId].sState = 0;
-    gSprites[spriteId].invisible = TRUE;
-    gSprites[spriteId].oam.matrixNum = i + 12;
-    StartSpriteAffineAnim(&gSprites[spriteId], 1);
+    u8 id2 = CreateSprite(&sSpriteTemplate_TRexLogo, x + 32, y - 32, 0);
+    gSprites[id2].invisible = FALSE;
+    StartSpriteAnim(&gSprites[id2], 1);
+
+    u8 id3 = CreateSprite(&sSpriteTemplate_TRexLogo, x - 32, y + 32, 0);
+    gSprites[id3].invisible = FALSE;
+    StartSpriteAnim(&gSprites[id3], 2);
+
+    u8 id4 = CreateSprite(&sSpriteTemplate_TRexLogo, x + 32, y + 32, 0);
+    gSprites[id4].invisible = FALSE;
+    StartSpriteAnim(&gSprites[id4], 3);
 
     return spriteId;
 }

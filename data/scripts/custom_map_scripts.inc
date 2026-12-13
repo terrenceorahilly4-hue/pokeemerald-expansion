@@ -128,20 +128,6 @@ BOND_RinnuaTown_Text_HouseSign2:
 BOND_RinnuaTown_Text_HouseSign3:
 .string "The Ó Murchadha family.\nMind the dog.$"
 
-BOND_RinnuaTown_EventScript_RoadBlockedTrigger::
-lockall
-applymovement LOCALID_ROADBLOCK, BOND_Movement_RoadBlocked_StepForward
-waitmovement LOCALID_ROADBLOCK
-msgbox BOND_RinnuaTown_Text_RoadBlocked, MSGBOX_DEFAULT
-waitmessage
-applymovement OBJ_EVENT_ID_PLAYER, BOND_Movement_RoadBlocked_PlayerStepBack
-waitmovement OBJ_EVENT_ID_PLAYER
-applymovement LOCALID_ROADBLOCK, BOND_Movement_RoadBlocked_StepBack
-waitmovement LOCALID_ROADBLOCK
-setvar VAR_RINNUA_TOWN_STATE, 1
-releaseall
-end
-
 BOND_Movement_RoadBlocked_PlayerStepBack:
 walk_down
 step_end
@@ -225,3 +211,29 @@ BOND_Cahermoth_MapScripts::
 
 BOND_Mallowdale_MapScripts::
 	.byte 0
+
+BOND_RinnuaTown_EventScript_RoadBlockedTrigger::
+        lockall
+        goto_if_eq VAR_RINNUA_TOWN_STATE, 1, BOND_RinnuaTown_EventScript_TriggerGoHome
+        msgbox BOND_RinnuaTown_Text_RoadblockedNoPartner, MSGBOX_DEFAULT
+        applymovement OBJ_EVENT_ID_PLAYER, Common_Movement_WalkDown
+        waitmovement 0
+        releaseall
+        end
+
+BOND_RinnuaTown_EventScript_TriggerGoHome::
+        msgbox BOND_RinnuaTown_Text_RoadblockedGoHome, MSGBOX_DEFAULT
+        applymovement OBJ_EVENT_ID_PLAYER, Common_Movement_WalkDown
+        waitmovement 0
+        releaseall
+        end
+
+BOND_RinnuaTown_Text_RoadblockedNoPartner:
+        .string "Whoa there! The north trail is\n"
+        .string "dangerous. You can't go up there\l"
+        .string "without a partner Pokémon.$"
+
+BOND_RinnuaTown_Text_RoadblockedGoHome:
+        .string "You've got a partner now, but you\n"
+        .string "look like you've seen a ghost.\p"
+        .string "Go home and tell your Mam first.$"
