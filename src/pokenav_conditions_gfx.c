@@ -579,11 +579,14 @@ static bool32 UpdateConditionGraphMenuWindows(u8 mode, u16 bufferIndex, bool8 wi
         }
         break;
     case 2:
+        if (GetConditionGraphCurrentListIndex() != GetMonListCount() - 1 || IsConditionMenuSearchMode() == TRUE)
+        {
+            str = GetConditionMonLocationText(bufferIndex);
+            AddTextPrinterParameterized(menu->nameGenderWindowId, FONT_NORMAL, str, 0, 17, 0, NULL);
+        }
         if (IsConditionMenuSearchMode() == TRUE)
         {
             u32 i = 0;
-            str = GetConditionMonLocationText(bufferIndex);
-            AddTextPrinterParameterized(menu->nameGenderWindowId, FONT_NORMAL, str, 0, 17, 0, NULL);
             text[i++] = EXT_CTRL_CODE_BEGIN;
             text[i++] = EXT_CTRL_CODE_BACKGROUND;
             text[i++] = TEXT_COLOR_TRANSPARENT;

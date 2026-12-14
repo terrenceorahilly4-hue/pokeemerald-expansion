@@ -12,6 +12,7 @@
 #include "strings.h"
 #include "text.h"
 #include "constants/songs.h"
+#include "echo_bond.h"
 
 #define CONDITION_MONS_LOADED 3
 
@@ -446,9 +447,18 @@ static void CopyMonNameGenderLocation(s16 listId, u8 loadId)
         menu->locationText[loadId][i++] = TEXT_COLOR_LIGHT_BLUE;
         menu->locationText[loadId][i++] = TEXT_COLOR_TRANSPARENT;
         if (boxId == TOTAL_BOXES_COUNT)
-            CopyStringLeftAlignedToConditionData(&menu->locationText[loadId][i], gText_InParty, BOX_NAME_LENGTH);
+        {
+            static const u8 sText_Bond[] = _("Bond: ");
+            u8 *txt = &menu->locationText[loadId][i];
+            // FIXED: Use 'i' (the party slot index) instead of the Species ID
+            u8 bondVal = GetEchoBondValue(i); 
+            txt = StringCopy(txt, sText_Bond);
+            ConvertIntToDecimalStringN(txt, bondVal, STR_CONV_MODE_LEFT_ALIGN, 3);
+        }
         else
+        {
             CopyStringLeftAlignedToConditionData(&menu->locationText[loadId][i], GetBoxNamePtr(boxId), BOX_NAME_LENGTH);
+        }
     }
     else
     {

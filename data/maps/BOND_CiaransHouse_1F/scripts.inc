@@ -15,6 +15,7 @@ BOND_CiaransHouse_1F_EventScript_MumGiveGear::
 	msgbox BOND_CiaransHouse_1F_Text_ReceivedPokedex, MSGBOX_DEFAULT
 	waitfanfare
 	setflag FLAG_SYS_POKEDEX_GET
+	special EnableNationalPokedex
 	special SetUnlockedPokedexFlags
 	setflag FLAG_BOND_GOT_CAMPING_GEAR
 	setvar VAR_RINNUA_TOWN_STATE, 2

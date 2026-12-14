@@ -37,21 +37,41 @@ BondOfEire_Text_Mum:
 .string "Ciarán, your father would be so proud.$"
 
 BondOfEire_Campfire_EventScript_Campfire::
-lock
-faceplayer
-setvar VAR_0x8004, 0
-special EchoBond_Get
-copyvar VAR_0x8000, VAR_RESULT
-msgbox BondOfEire_Campfire_Text_BondLevel, MSGBOX_DEFAULT
-waitmessage
-setvar VAR_0x8004, 0
-setvar VAR_0x8005, 5
-special EchoBond_Increment
-release
-end
+	lock
+	goto_if_set FLAG_TEMP_1, BondOfEire_Campfire_EventScript_AlreadyRested
+	msgbox BondOfEire_Campfire_Text_WarmFire, MSGBOX_DEFAULT
+	closemessage
+	fadescreenswapbuffers FADE_TO_BLACK
+	playfanfare MUS_HEAL
+	special HealPlayerParty
+	waitfanfare
+	fadescreenswapbuffers FADE_FROM_BLACK
+	setvar VAR_0x8004, 0
+	setvar VAR_0x8005, 5
+	special EchoBond_Increment
+	special EchoBond_Get
+	buffernumberstring STR_VAR_1, VAR_RESULT
+	setflag FLAG_TEMP_1
+	msgbox BondOfEire_Campfire_Text_BondLevel, MSGBOX_DEFAULT
+	release
+	end
+
+BondOfEire_Campfire_EventScript_AlreadyRested::
+	msgbox BondOfEire_Campfire_Text_AlreadyRested, MSGBOX_DEFAULT
+	release
+	end
+
+BondOfEire_Campfire_Text_WarmFire:
+	.string "You bank the peat fire and sit\n"
+	.string "quietly beside your partner.$"
 
 BondOfEire_Campfire_Text_BondLevel:
-.string "The campfire crackles warmly.\nRockruff feels a little closer to you.$"
+	.string "The party is fully rested!\n"
+	.string "Echo Bond rose to {STR_VAR_1}!$"
+
+BondOfEire_Campfire_Text_AlreadyRested:
+	.string "The embers glow softly in the dusk.\n"
+	.string "Walk south when you're ready to go.$"
 
 BOND_RinnuaTown_EventScript_Sign::
 msgbox BOND_RinnuaTown_Text_Sign, MSGBOX_SIGN
