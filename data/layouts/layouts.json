@@ -9369,6 +9369,28 @@
       "border_filepath": "data/layouts/BOND_AnTineBheo/border.bin",
       "blockdata_filepath": "data/layouts/BOND_AnTineBheo/map.bin",
       "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_BOND_CIARANS_HOUSE_1F",
+      "name": "BOND_CiaransHouse_1F_Layout",
+      "width": 11,
+      "height": 9,
+      "primary_tileset": "gTileset_Building",
+      "secondary_tileset": "gTileset_BrendansMaysHouse",
+      "border_filepath": "data/layouts/BOND_CiaransHouse_1F/border.bin",
+      "blockdata_filepath": "data/layouts/BOND_CiaransHouse_1F/map.bin",
+      "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_BOND_CIARANS_HOUSE_2F",
+      "name": "BOND_CiaransHouse_2F_Layout",
+      "width": 9,
+      "height": 8,
+      "primary_tileset": "gTileset_Building",
+      "secondary_tileset": "gTileset_BrendansMaysHouse",
+      "border_filepath": "data/layouts/BOND_CiaransHouse_2F/border.bin",
+      "blockdata_filepath": "data/layouts/BOND_CiaransHouse_2F/map.bin",
+      "layout_version": "emerald"
     }
   ]
 }
