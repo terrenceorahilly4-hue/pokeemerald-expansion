@@ -268,6 +268,7 @@ enum
     OBJ_EVENT_GFX_OW_MON,
     OBJ_EVENT_GFX_LIGHT_SPRITE,
     OBJ_EVENT_GFX_APRICORN_TREE,
+    OBJ_EVENT_GFX_CAMPFIRE,
     OBJ_EVENT_GFX_RED_NORMAL, // FRLG objects
     OBJ_EVENT_GFX_RED_BIKE,
     OBJ_EVENT_GFX_RED_SURF,
@@ -613,6 +614,7 @@ enum
 #define OBJ_EVENT_PAL_TAG_NEON_LIGHT              0x8004
 // Not a real OW palette tag; used for the white flash applied to followers
 #define OBJ_EVENT_PAL_TAG_WHITE                   (OBJ_EVENT_PAL_TAG_NONE - 1)
+#define OBJ_EVENT_PAL_TAG_CAMPFIRE                  0x1170
 #define OBJ_EVENT_PAL_TAG_NONE                    0x11FF
 
 // This + localId is used as the tileTag

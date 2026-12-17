@@ -5787,3 +5787,10 @@ void Special_UpdateFollower(void)
 {
     UpdateFollowingPokemon();
 }
+
+void Special_ReturnFromCamp(void)
+{
+    SetWarpDestinationToDynamicWarp(0);
+    DoWarp();
+    ResetInitialPlayerAvatarState();
+}

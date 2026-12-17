@@ -14,32 +14,41 @@
   "show_map_name": false,
   "battle_scene": "MAP_BATTLE_SCENE_NORMAL",
   "connections": null,
-  "object_events": [],
-  "warp_events": [
+  "object_events": [
     {
-      "x": 7,
-      "y": 15,
-      "elevation": 0,
-      "dest_map": "MAP_DYNAMIC",
-      "dest_warp_id": "0"
-    },
-    {
-      "x": 8,
-      "y": 15,
-      "elevation": 0,
-      "dest_map": "MAP_DYNAMIC",
-      "dest_warp_id": "0"
-    }
-  ],
-  "coord_events": [],
-  "bg_events": [
-    {
-      "type": "sign",
+      "graphics_id": "OBJ_EVENT_GFX_CAMPFIRE",
       "x": 7,
       "y": 5,
-      "elevation": 0,
-      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
-      "script": "BondOfEire_Campfire_EventScript_Campfire"
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_NONE",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "BondOfEire_Campfire_EventScript_Campfire",
+      "flag": "0"
     }
-  ]
+  ],
+  "warp_events": [],
+  "coord_events": [
+    {
+      "type": "trigger",
+      "x": 7,
+      "y": 15,
+      "elevation": 3,
+      "var": "VAR_TEMP_0",
+      "var_value": "0",
+      "script": "BOND_AnTineBheo_EventScript_Exit"
+    },
+    {
+      "type": "trigger",
+      "x": 8,
+      "y": 15,
+      "elevation": 3,
+      "var": "VAR_TEMP_0",
+      "var_value": "0",
+      "script": "BOND_AnTineBheo_EventScript_Exit"
+    }
+  ],
+  "bg_events": []
 }

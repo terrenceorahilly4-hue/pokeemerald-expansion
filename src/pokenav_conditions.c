@@ -25,7 +25,7 @@ struct Pokenav_ConditionMenu
     s16 toLoadListIndex;
     u32 (*callback)(struct Pokenav_ConditionMenu *);
     u8 fill2[0x18];
-    u8 locationText[CONDITION_MONS_LOADED][24];
+    u8 locationText[CONDITION_MONS_LOADED][48];
     u8 nameText[CONDITION_MONS_LOADED][64];
     struct ConditionGraph graph;
     u8 numSparkles[CONDITION_MONS_LOADED];
@@ -451,7 +451,7 @@ static void CopyMonNameGenderLocation(s16 listId, u8 loadId)
             static const u8 sText_Bond[] = _("Bond: ");
             u8 *txt = &menu->locationText[loadId][i];
             // FIXED: Use 'i' (the party slot index) instead of the Species ID
-            u8 bondVal = GetEchoBondValue(i); 
+            u8 bondVal = GetEchoBondValue(monListPtr->monData[listId].monId); 
             txt = StringCopy(txt, sText_Bond);
             ConvertIntToDecimalStringN(txt, bondVal, STR_CONV_MODE_LEFT_ALIGN, 3);
         }

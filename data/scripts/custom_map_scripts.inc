@@ -38,7 +38,6 @@ BondOfEire_Text_Mum:
 
 BondOfEire_Campfire_EventScript_Campfire::
 	lock
-	goto_if_set FLAG_TEMP_1, BondOfEire_Campfire_EventScript_AlreadyRested
 	msgbox BondOfEire_Campfire_Text_WarmFire, MSGBOX_DEFAULT
 	closemessage
 	fadescreenswapbuffers FADE_TO_BLACK
@@ -51,13 +50,7 @@ BondOfEire_Campfire_EventScript_Campfire::
 	special EchoBond_Increment
 	special EchoBond_Get
 	buffernumberstring STR_VAR_1, VAR_RESULT
-	setflag FLAG_TEMP_1
 	msgbox BondOfEire_Campfire_Text_BondLevel, MSGBOX_DEFAULT
-	release
-	end
-
-BondOfEire_Campfire_EventScript_AlreadyRested::
-	msgbox BondOfEire_Campfire_Text_AlreadyRested, MSGBOX_DEFAULT
 	release
 	end
 
@@ -68,10 +61,6 @@ BondOfEire_Campfire_Text_WarmFire:
 BondOfEire_Campfire_Text_BondLevel:
 	.string "The party is fully rested!\n"
 	.string "Echo Bond rose to {STR_VAR_1}!$"
-
-BondOfEire_Campfire_Text_AlreadyRested:
-	.string "The embers glow softly in the dusk.\n"
-	.string "Walk south when you're ready to go.$"
 
 BOND_RinnuaTown_EventScript_Sign::
 msgbox BOND_RinnuaTown_Text_Sign, MSGBOX_SIGN
@@ -314,3 +303,36 @@ BOND_RinnuaTown_Text_BondHintAfter:
 	.string "They wanted to know where Rowan's\n"
 	.string "notes were kept, then headed north.\p"
 	.string "Keep your wits about you out there.$"
+
+.align 2
+BOND_CiaransHouse_ParentsRoom_MapScripts::
+	.byte 0
+
+BOND_CiaransHouse_ParentsRoom_EventScript_Dresser::
+	msgbox BOND_CiaransHouse_ParentsRoom_Text_Dresser, MSGBOX_SIGN
+	end
+
+BOND_CiaransHouse_ParentsRoom_Text_Dresser:
+	.string "Rowan's spare field satchel sits\n"
+	.string "neatly beside Mam's wool shawl.\p"
+	.string "The room smells faintly of cedar\n"
+	.string "and turf smoke.$"
+
+BOND_CiaransHouse_2F_EventScript_DadPhoto::
+	msgbox BOND_CiaransHouse_2F_Text_DadPhoto, MSGBOX_SIGN
+	end
+
+BOND_CiaransHouse_2F_Text_DadPhoto:
+	.string "A framed photo sits on the desk.\p"
+	.string "Your Da is grinning beside an\n"
+	.string "ancient stone circle, a young\p"
+	.string "Rockruff leaning against his boot.\p"
+	.string "Scrawled on the back in faded ink:\n"
+	.string "'North past Ballyduff. Wait for me.'$"
+
+BOND_AnTineBheo_EventScript_Exit::
+	lockall
+	special Special_ReturnFromCamp
+	waitstate
+	releaseall
+	end

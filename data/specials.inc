@@ -643,4 +643,5 @@ gSpecials::
         def_special EchoBond_Set
         def_special EchoBond_Increment
         def_special Special_UpdateFollower
+	def_special Special_ReturnFromCamp
 	def_special Special_SetLeadBondTo60

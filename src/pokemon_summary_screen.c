@@ -1,4 +1,5 @@
 #include "global.h"
+#include "echo_bond.h"
 #include "main.h"
 #include "battle.h"
 #include "battle_anim.h"
@@ -3604,6 +3605,32 @@ static void BufferMonTrainerMemo(void)
         DynamicPlaceholderTextUtil_ExpandPlaceholders(gStringVar4, text);
         Free(metLevelString);
         Free(metLocationString);
+
+        // Replace second newline with space so Met Level & Location fit on line 2
+        {
+            u32 nlCount = 0;
+            for (u32 idx = 0; gStringVar4[idx] != EOS; idx++)
+            {
+                if (gStringVar4[idx] == CHAR_NEWLINE)
+                {
+                    nlCount++;
+                    if (nlCount == 2)
+                    {
+                        gStringVar4[idx] = CHAR_SPACE;
+                        break;
+                    }
+                }
+            }
+        }
+    }
+
+    if (!sum->isEgg && !sMonSummaryScreen->isBoxMon)
+    {
+        static const u8 sText_EchoBondMemo[] = _("\nEcho Bond: ");
+        u8 bondVal = GetEchoBondValue(sMonSummaryScreen->curMonIndex);
+        u8 *txt = gStringVar4 + StringLength(gStringVar4);
+        txt = StringCopy(txt, sText_EchoBondMemo);
+        ConvertIntToDecimalStringN(txt, bondVal, STR_CONV_MODE_LEFT_ALIGN, 3);
     }
 }
 

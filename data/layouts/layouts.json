@@ -9362,23 +9362,12 @@
     {
       "id": "LAYOUT_BOND_AN_TINE_BHEO",
       "name": "BOND_AnTineBheo_Layout",
-      "width": 15,
-      "height": 15,
+      "width": 16,
+      "height": 16,
       "primary_tileset": "gTileset_General",
       "secondary_tileset": "gTileset_General",
       "border_filepath": "data/layouts/BOND_AnTineBheo/border.bin",
       "blockdata_filepath": "data/layouts/BOND_AnTineBheo/map.bin",
-      "layout_version": "emerald"
-    },
-    {
-      "id": "LAYOUT_BOND_CIARANS_HOUSE_1F",
-      "name": "BOND_CiaransHouse_1F_Layout",
-      "width": 11,
-      "height": 9,
-      "primary_tileset": "gTileset_Building",
-      "secondary_tileset": "gTileset_BrendansMaysHouse",
-      "border_filepath": "data/layouts/BOND_CiaransHouse_1F/border.bin",
-      "blockdata_filepath": "data/layouts/BOND_CiaransHouse_1F/map.bin",
       "layout_version": "emerald"
     },
     {
@@ -9390,6 +9379,17 @@
       "secondary_tileset": "gTileset_BrendansMaysHouse",
       "border_filepath": "data/layouts/BOND_CiaransHouse_2F/border.bin",
       "blockdata_filepath": "data/layouts/BOND_CiaransHouse_2F/map.bin",
+      "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_BOND_CIARANS_HOUSE_1F",
+      "name": "BOND_CiaransHouse_1F_Layout",
+      "width": 12,
+      "height": 9,
+      "primary_tileset": "gTileset_Building",
+      "secondary_tileset": "gTileset_GenericBuilding",
+      "border_filepath": "data/layouts/BOND_CiaransHouse_1F/border.bin",
+      "blockdata_filepath": "data/layouts/BOND_CiaransHouse_1F/map.bin",
       "layout_version": "emerald"
     }
   ]

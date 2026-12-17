@@ -3029,3 +3029,10 @@ static const struct SpriteFrameImage sPicTable_MomFrlg[] = {
 };
 
 #endif // IS_FRLG
+
+static const struct SpriteFrameImage sPicTable_Campfire[] = {
+    {.data = (const u8 *)gObjectEventPic_Campfire + 0,   .size = 512},
+    {.data = (const u8 *)gObjectEventPic_Campfire + 128, .size = 512},
+    {.data = (const u8 *)gObjectEventPic_Campfire + 256, .size = 512},
+    {.data = (const u8 *)gObjectEventPic_Campfire + 384, .size = 512},
+};

@@ -637,3 +637,6 @@ const u16 gObjectEventPic_PidgeyOld[] = INCGFX_U16("graphics/object_events/pics/
 const u16 gObjectEventPic_ClefairyOld[] = INCGFX_U16("graphics/object_events/pics/pokemon_old/clefairy.png", ".4bpp", "-mwidth 2 -mheight 2");
 
 #endif // IS_FRLG
+
+const u32 gObjectEventPic_Campfire[] = INCGFX_U32("graphics/object_events/pics/misc/campfire.png", ".4bpp");
+const u16 gObjectEventPal_Campfire[] = INCGFX_U16("graphics/object_events/palettes/campfire.pal", ".gbapal");

@@ -11,8 +11,8 @@
   "object_events": [
     {
       "graphics_id": "OBJ_EVENT_GFX_MOM",
-      "x": 3,
-      "y": 5,
+      "x": 2,
+      "y": 6,
       "elevation": 3,
       "movement_type": "MOVEMENT_TYPE_FACE_RIGHT",
       "movement_range_x": 0,
@@ -25,25 +25,25 @@
   ],
   "warp_events": [
     {
+      "x": 5,
+      "y": 8,
+      "elevation": 0,
+      "dest_map": "MAP_BOND_RINNUA_TOWN",
+      "dest_warp_id": "1"
+    },
+    {
+      "x": 6,
+      "y": 8,
+      "elevation": 0,
+      "dest_map": "MAP_BOND_RINNUA_TOWN",
+      "dest_warp_id": "1"
+    },
+    {
       "x": 9,
-      "y": 8,
-      "elevation": 0,
-      "dest_map": "MAP_BOND_RINNUA_TOWN",
-      "dest_warp_id": 1
-    },
-    {
-      "x": 8,
-      "y": 8,
-      "elevation": 0,
-      "dest_map": "MAP_BOND_RINNUA_TOWN",
-      "dest_warp_id": 1
-    },
-    {
-      "x": 8,
-      "y": 2,
+      "y": 6,
       "elevation": 0,
       "dest_map": "MAP_BOND_CIARANS_HOUSE_2F",
-      "dest_warp_id": 0
+      "dest_warp_id": "0"
     }
   ],
   "coord_events": [],
